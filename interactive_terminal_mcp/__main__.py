@@ -183,5 +183,9 @@ def get_history(session_id: str) -> str:
     return 'Error: Session not found.'
 
 
-if __name__ == '__main__':
+def main():
     mcp.run()
+
+
+if __name__ == '__main__':
+    main()
