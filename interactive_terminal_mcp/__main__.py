@@ -7,7 +7,7 @@ import pexpect
 from fastmcp import FastMCP
 
 # Initialize FastMCP Server
-mcp = FastMCP('Interactive-CLI-Gateway')
+mcp = FastMCP('Interactive-Terminal-MCP')
 
 # Global State: Maps Session ID to session dictionary
 # Structure: {'process': pexpect.spawn, 'command': List[str], 'history': str}
