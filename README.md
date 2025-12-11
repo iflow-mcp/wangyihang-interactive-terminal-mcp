@@ -2,17 +2,9 @@
 
 A Model Context Protocol (MCP) server that provides **stateful, interactive terminal access**.
 
-Unlike standard command execution tools that run in isolation, this server allows LLMs to spawn persistent processes (like `bash`, `python -i`, or `docker`), maintain session context, and interact with shells via standard input/output streams.
+Unlike standard command execution tools that run in isolation, this server allows LLMs to spawn persistent processes (like `ssh`, `ipython`, or `gdb`), maintain session context, and interact with shells via standard input/output streams.
 
-## Features
-
-- **Stateful Sessions**: Environment variables, working directories, and process states persist between commands.
-- **Interactive Support**: Specifically designed for REPLs and interactive CLIs that require continuous input.
-- **Output Control**: Supports waiting for specific output patterns (regex) to ensure commands complete before returning.
-- **Session Management**: Handle multiple concurrent terminal sessions.
-- **History**: Access full session logs via MCP resources.
-
-## Use Cases & Comparison
+## Why use this MCP?
 
 Standard command execution tools usually run in isolation (stateless). This MCP server allows for persistent sessions (stateful), which is critical for remote management and debugging tools.
 
@@ -34,6 +26,14 @@ Standard command execution tools usually run in isolation (stateless). This MCP 
 1. `spawn_process(["gdb", "./vulnerable_binary"])`
 2. `send_command(id, "break main", wait_for="(gdb)")`
 3. `send_command(id, "run", wait_for="Breakpoint 1")`
+
+## Features
+
+- **Stateful Sessions**: Environment variables, working directories, and process states persist between commands.
+- **Interactive Support**: Specifically designed for REPLs and interactive CLIs that require continuous input.
+- **Output Control**: Supports waiting for specific output patterns (regex) to ensure commands complete before returning.
+- **Session Management**: Handle multiple concurrent terminal sessions.
+- **History**: Access full session logs via MCP resources.
 
 ## Usage
 
