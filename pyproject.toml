@@ -9,6 +9,9 @@ dependencies = [
     "pexpect>=4.9.0",
 ]
 
+[project.scripts]
+interactive-terminal-mcp = "interactive_terminal_mcp.__main__:main"
+
 [tool.bumpversion]
 parse = "(?P<major>\\d+)\\.(?P<minor>\\d+)\\.(?P<patch>\\d+)"
 serialize = ["{major}.{minor}.{patch}"]
