@@ -8,24 +8,12 @@ Unlike standard command execution tools that run in isolation, this server allow
 
 Standard command execution tools usually run in isolation (stateless). This MCP server allows for persistent sessions (stateful), which is critical for remote management and debugging tools.
 
-### Scenario 1: Remote SSH Session
+### Side-by-Side Comparison
 
-**Without this MCP**: The Agent cannot maintain an open SSH connection. It must reconnect for every single command, which is slow and loses shell context.
-> `ssh user@host "cd /var/www"` (exits) -> `ssh user@host "ls"` (starts fresh in home dir)
-
-**With Interactive-Terminal-MCP**: The Agent opens one connection and operates like a human user.
-1. `spawn_process(["ssh", "user@192.168.1.50"])`
-2. `send_command(id, "cd /var/www")`
-3. `send_command(id, "ls")` -> Output: `index.php` (Context preserved)
-
-### Scenario 2: Interactive Debugging (GDB / Radare2)
-
-**Without this MCP**: Impossible to run effectively. Standard execution tools cannot handle interactive prompts or stepping through code.
-
-**With Interactive-Terminal-MCP**: The Agent can drive complex interactive tools.
-1. `spawn_process(["gdb", "./vulnerable_binary"])`
-2. `send_command(id, "break main", wait_for="(gdb)")`
-3. `send_command(id, "run", wait_for="Breakpoint 1")`
+| Scenario | Without this MCP (Stateless) | With Interactive-Terminal-MCP (Stateful) |
+| :--- | :--- | :--- |
+| **1. Remote SSH Session** | **Context Lost**: Must reconnect for every command.<br><br>> `ssh user@host "cd /var/www"` (exits)<br>> `ssh user@host "ls"` (starts in home dir) | **Context Preserved**: Maintains one connection.<br><br>1. `spawn_process(["ssh", "user@host"])`<br>2. `send_command(id, "cd /var/www")`<br>3. `send_command(id, "ls")` -> `index.php` |
+| **2. Interactive Debugging** | **Unsupported**: Cannot handle interactive prompts or wait for specific output patterns. | **Supported**: Can drive interactive tools.<br><br>1. `spawn_process(["gdb", "./binary"])`<br>2. `send_command(id, "break main")`<br>3. `send_command(id, "run")` |
 
 ## Features
 
