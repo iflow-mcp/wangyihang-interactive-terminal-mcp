@@ -1,5 +1,8 @@
 # Interactive Terminal MCP
 
+**English** | [中文](README_zh-CN.md)
+
+
 A Model Context Protocol (MCP) server that provides **stateful, interactive terminal access**.
 
 Unlike standard command execution tools that run in isolation, this server allows LLMs to spawn persistent processes (like `ssh`, `ipython`, or `gdb`), maintain session context, and interact with shells via standard input/output streams.
